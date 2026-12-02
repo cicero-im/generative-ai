@@ -119,6 +119,7 @@ integrity=(['"])(?:\s*sha\d+-[-a-zA-Z=;:/0-9+]{40,})+\g{-1}
 # hit-count: 40 file-count: 8
 # Non-English
 [a-zA-Z]*[ÀÁÂÃÄÅÆČÇÈÉÊËÌÍÎÏÐÑÒÓÔÕÖØÙÚÛÜÝßàáâãäåæčçèéêëìíîïðñòóôõöøùúûüýÿĀāŁłŃńŅņŒœŚśŠšŜŝŸŽžź][a-zA-Z]{3}[a-zA-ZÀÁÂÃÄÅÆČÇÈÉÊËÌÍÎÏÐÑÒÓÔÕÖØÙÚÛÜÝßàáâãäåæčçèéêëìíîïðñòóôõöøùúûüýÿĀāŁłŃńŅņŒœŚśŠšŜŝŸŽžź]*|[a-zA-Z]{3,}[ÀÁÂÃÄÅÆČÇÈÉÊËÌÍÎÏÐÑÒÓÔÕÖØÙÚÛÜÝßàáâãäåæčçèéêëìíîïðñòóôõöøùúûüýÿĀāŁłŃńŅņŒœŚśŠšŜŝŸŽžź]|[ÀÁÂÃÄÅÆČÇÈÉÊËÌÍÎÏÐÑÒÓÔÕÖØÙÚÛÜÝßàáâãäåæčçèéêëìíîïðñòóôõöøùúûüýÿĀāŁłŃńŅņŒœŚśŠšŜŝŸŽžź][a-zA-Z]{3,}
+(?i)thérèse
 
 # hit-count: 22 file-count: 1
 # ANSI color codes
@@ -226,8 +227,7 @@ themes\.googleusercontent\.com/static/fonts/[^/\s"]+/v\d+/[^.]+.
 \bgit\.io/[0-9a-zA-Z]+
 # GitHub JSON
 "node_id": "[-a-zA-Z=;:/0-9+_]*"
-# Contributor
-\[[^\]]+\]\(https://github\.com/[^/\s"]+/?\)
+
 # GHSA
 GHSA(?:-[0-9a-z]{4}){3}
 
@@ -251,3 +251,11 @@ GHSA(?:-[0-9a-z]{4}){3}
 
 # Truncated outputs in Jupyter Notebooks
 [A-Za-z]+\.\.\.
+
+# mailto urls
+mailto:[-a-zA-Z=;:/?%&0-9+@._]{3,}
+
+# ruff / flake8 noqa suppression rule codes (e.g. `# noqa: INP001`)
+\bnoqa:\s*(?:[A-Z]+[0-9]+[,\s]*)+
+# FastAPI TestClient & hex-IP SSRF security test vector
+\bhttp://(?:testserver|0xa9fea9fe)/
